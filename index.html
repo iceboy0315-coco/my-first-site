@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>銓安心居家長期照顧服務機構 | 專業長照 用心陪伴</title>
+    <meta name="description" content="銓安心居家長期照顧服務機構，提供專業的居家照顧、喘息服務、身體照顧與生活支援。配合政府長照2.0政策，讓長輩安心，家屬放心。">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#E6F4F1', // Very light teal
+                            DEFAULT: '#2C9688', // Teal/Green for health/trust
+                            dark: '#1E6B61',
+                            accent: '#F4A261', // Warm orange for care
+                            warm: '#FFF8F0'   // Off-white background
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-brand-warm antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <a href="#" class="flex-shrink-0 flex items-center gap-2">
+                        <!-- Logo Icon -->
+                        <div class="w-10 h-10 bg-brand rounded-full flex items-center justify-center text-white text-xl">
+                            <i class="fa-solid fa-house-medical"></i>
+                        </div>
+                        <span class="font-bold text-2xl text-brand-dark tracking-wide">銓安心</span>
+                        <span class="hidden md:block text-sm text-gray-500 mt-1 ml-1">居家長期照顧服務機構</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-brand font-medium transition">關於我們</a>
+                    <a href="#services" class="text-gray-600 hover:text-brand font-medium transition">服務項目</a>
+                    <a href="#process" class="text-gray-600 hover:text-brand font-medium transition">申請流程</a>
+                    <a href="#faq" class="text-gray-600 hover:text-brand font-medium transition">常見問題</a>
+                    <a href="#contact" class="bg-brand hover:bg-brand-dark text-white px-5 py-2 rounded-full font-medium transition shadow-lg shadow-brand/30">
+                        立即諮詢
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-lg">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-brand-light">關於我們</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-brand-light">服務項目</a>
+                <a href="#process" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-brand-light">申請流程</a>
+                <a href="#faq" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-brand-light">常見問題</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-brand font-bold bg-brand-light mt-2">聯絡我們</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center justify-center relative pt-20">
+        <div class="text-center text-white px-4 max-w-4xl mx-auto">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand-accent/90 text-sm font-bold mb-4 tracking-wider animate-pulse">
+                政府長照 2.0 特約單位
+            </span>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight drop-shadow-lg">
+                用心陪伴，讓愛延續<br>
+                <span class="text-3xl md:text-5xl font-medium mt-2 block">您的家人，我們視如己出</span>
+            </h1>
+            <p class="text-lg md:text-xl mb-10 text-gray-100 max-w-2xl mx-auto drop-shadow-md">
+                銓安心提供專業、細緻的居家照顧服務，協助長輩維持生活品質，減輕家屬的照顧負擔。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#services" class="bg-brand hover:bg-brand-dark text-white px-8 py-3 rounded-full text-lg font-bold transition shadow-lg transform hover:scale-105">
+                    了解服務內容
+                </a>
+                <a href="tel:0800-000-000" class="bg-white hover:bg-gray-100 text-brand-dark px-8 py-3 rounded-full text-lg font-bold transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i> 預約評估
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/80">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Features / Stats Bar -->
+    <div class="bg-brand-dark text-white py-8 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-3xl font-bold text-brand-accent mb-1">100%</div>
+                <div class="text-sm opacity-90">合格證照人員</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-brand-accent mb-1">24h</div>
+                <div class="text-sm opacity-90">線上諮詢</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-brand-accent mb-1">長照2.0</div>
+                <div class="text-sm opacity-90">特約服務機構</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-brand-accent mb-1">用心</div>
+                <div class="text-sm opacity-90">在地深耕服務</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-accent/20 rounded-full z-0"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-brand/20 rounded-full z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="照顧長者" class="relative z-10 rounded-2xl shadow-xl w-full object-cover h-[400px]">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-brand font-bold text-lg mb-2 uppercase tracking-wider">關於銓安心</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">我們是您最堅強的後盾</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                        「銓安心」成立的初衷，源自於對長者的尊重與對生命的愛護。我們深知照顧是一條漫長的路，因此集結了一群受過專業訓練、充滿熱忱的照顧服務員。
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+                        我們堅持「安全、尊嚴、專業」三大核心價值，不僅照顧長輩的身體，更在乎他們的心靈感受。無論是居家服務、喘息服務，或是陪同就醫，我們都致力於提供如家人般的溫暖照護。
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-brand text-xl"></i>
+                            <span class="text-gray-700 font-medium">政府立案，合法機構</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-brand text-xl"></i>
+                            <span class="text-gray-700 font-medium">嚴格篩選與培訓照服員</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-brand text-xl"></i>
+                            <span class="text-gray-700 font-medium">個人化照顧計畫擬定</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-brand font-bold text-lg mb-2 uppercase tracking-wider">我們的服務</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">全方位的居家照顧服務</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto">配合長照 2.0 政策，依據長輩的失能等級與需求，提供量身打造的服務項目。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg transition-all duration-300 service-card border-b-4 border-brand">
+                    <div class="w-16 h-16 bg-brand/10 rounded-2xl flex items-center justify-center mb-6 text-brand text-3xl">
+                        <i class="fa-solid fa-hands-holding-circle"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">身體照顧服務</h4>
+                    <p class="text-gray-600 mb-4">包含協助沐浴、穿換衣服、進食、口腔清潔、翻身拍背、肢體關節活動及上下床陪同等。</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• 協助沐浴與洗頭</li>
+                        <li>• 翻身拍背防褥瘡</li>
+                        <li>• 協助如廁與更換尿布</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg transition-all duration-300 service-card border-b-4 border-brand-accent">
+                    <div class="w-16 h-16 bg-brand-accent/10 rounded-2xl flex items-center justify-center mb-6 text-brand-accent text-3xl">
+                        <i class="fa-solid fa-house-chimney-user"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">生活照顧服務</h4>
+                    <p class="text-gray-600 mb-4">維持長輩的生活品質與環境衛生，包含家務協助、餐食準備、陪同外出及代購物品。</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• 備餐與代購食材</li>
+                        <li>• 居家環境簡易整理</li>
+                        <li>• 衣物洗滌與修補</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg transition-all duration-300 service-card border-b-4 border-brand">
+                    <div class="w-16 h-16 bg-brand/10 rounded-2xl flex items-center justify-center mb-6 text-brand text-3xl">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">喘息服務</h4>
+                    <p class="text-gray-600 mb-4">讓家庭照顧者能夠獲得短暫的休息機會，舒緩照顧壓力，長輩也能獲得妥善的專業照顧。</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• 居家喘息服務</li>
+                        <li>• 臨時性照顧支援</li>
+                        <li>• 減輕家屬照顧負荷</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg transition-all duration-300 service-card border-b-4 border-brand-accent">
+                    <div class="w-16 h-16 bg-brand-accent/10 rounded-2xl flex items-center justify-center mb-6 text-brand-accent text-3xl">
+                        <i class="fa-solid fa-hospital-user"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">陪同就醫</h4>
+                    <p class="text-gray-600 mb-4">專業人員陪同長輩前往醫療院所就診，協助掛號、領藥及聆聽醫囑，並回報家屬。</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• 交通接送協助</li>
+                        <li>• 診間溝通協助</li>
+                        <li>• 安全看顧</li>
+                    </ul>
+                </div>
+
+                 <!-- Service 5 -->
+                 <div class="bg-white rounded-2xl p-8 shadow-lg transition-all duration-300 service-card border-b-4 border-brand">
+                    <div class="w-16 h-16 bg-brand/10 rounded-2xl flex items-center justify-center mb-6 text-brand text-3xl">
+                        <i class="fa-solid fa-crutch"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">輔具服務諮詢</h4>
+                    <p class="text-gray-600 mb-4">協助評估居家無障礙環境，並提供輔具申請、租賃或購買的諮詢與轉介服務。</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• 輔具補助申請諮詢</li>
+                        <li>• 無障礙環境建議</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg transition-all duration-300 service-card border-b-4 border-brand-accent">
+                    <div class="w-16 h-16 bg-brand-accent/10 rounded-2xl flex items-center justify-center mb-6 text-brand-accent text-3xl">
+                        <i class="fa-solid fa-user-nurse"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">自費私人看護</h4>
+                    <p class="text-gray-600 mb-4">若不符合長照補助資格，或需要額外時數的照顧，我們亦提供專業的自費媒合服務。</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• 住院看護</li>
+                        <li>• 24小時居家看護</li>
+                        <li>• 彈性時數服務</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-brand font-bold text-lg mb-2 uppercase tracking-wider">如何申請</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">簡單四步驟，服務送到家</h3>
+            </div>
+
+            <div class="relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-200 -translate-y-1/2 z-0"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center border border-gray-100">
+                        <div class="w-16 h-16 bg-brand text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 border-4 border-white shadow-lg">1</div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">撥打 1966 或來電</h4>
+                        <p class="text-gray-600 text-sm">撥打長照專線 1966 申請，或直接聯繫我們協助您。</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center border border-gray-100">
+                        <div class="w-16 h-16 bg-brand text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 border-4 border-white shadow-lg">2</div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">專員到府評估</h4>
+                        <p class="text-gray-600 text-sm">照管專員將到府評估長輩失能等級 (CMS)，核定補助額度。</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center border border-gray-100">
+                        <div class="w-16 h-16 bg-brand text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 border-4 border-white shadow-lg">3</div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">擬定照顧計畫</h4>
+                        <p class="text-gray-600 text-sm">A單位個管師與您討論需求，並指派「銓安心」提供服務。</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center border border-gray-100">
+                        <div class="w-16 h-16 bg-brand-accent text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 border-4 border-white shadow-lg">4</div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">開始服務</h4>
+                        <p class="text-gray-600 text-sm">我們的專業督導與照服員到府簽約，開始貼心服務。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center bg-blue-50 p-6 rounded-xl max-w-3xl mx-auto border border-blue-100">
+                <h4 class="font-bold text-blue-800 mb-2"><i class="fa-solid fa-circle-info mr-2"></i>補助對象</h4>
+                <p class="text-blue-700 text-sm md:text-base">
+                    65歲以上失能老人、55歲以上失能原住民、50歲以上失智症者、領有身心障礙證明(手冊)者。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-brand-warm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-brand font-bold text-lg mb-2 uppercase tracking-wider">常見問題</h2>
+                <h3 class="text-3xl font-bold text-gray-800">您可能想知道...</h3>
+            </div>
+            
+            <div class="space-y-4">
+                <details class="bg-white p-5 rounded-xl shadow-sm cursor-pointer group">
+                    <summary class="flex justify-between items-center font-bold text-lg text-gray-800 list-none">
+                        <span>Q1. 申請長照服務需要費用嗎？</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand"></i></span>
+                    </summary>
+                    <div class="mt-4 text-gray-600 leading-relaxed border-t pt-4 border-gray-100">
+                        長照 2.0 採部分負擔制。一般戶僅需負擔 16%，中低收入戶 5%，低收入戶免部分負擔（由政府全額補助）。實際費用需依據政府評估後的等級而定。
+                    </div>
+                </details>
+
+                <details class="bg-white p-5 rounded-xl shadow-sm cursor-pointer group">
+                    <summary class="flex justify-between items-center font-bold text-lg text-gray-800 list-none">
+                        <span>Q2. 臨時需要更改服務時間可以嗎？</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand"></i></span>
+                    </summary>
+                    <div class="mt-4 text-gray-600 leading-relaxed border-t pt-4 border-gray-100">
+                        為確保人力調度順利，若需請假或更改時間，請盡量於服務前 3 天通知我們。若是緊急突發狀況，請立即來電與督導聯繫協調。
+                    </div>
+                </details>
+
+                <details class="bg-white p-5 rounded-xl shadow-sm cursor-pointer group">
+                    <summary class="flex justify-between items-center font-bold text-lg text-gray-800 list-none">
+                        <span>Q3. 照服員可以幫忙做家裡所有人的飯菜嗎？</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand"></i></span>
+                    </summary>
+                    <div class="mt-4 text-gray-600 leading-relaxed border-t pt-4 border-gray-100">
+                        長照服務的對象僅限於「失能者本人」。家務協助與備餐服務的範圍，主要以長輩的生活區域與餐食為主，無法包含其他家屬的服務喔。
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action / Contact -->
+    <section id="contact" class="py-20 bg-brand-dark text-white relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-40 h-40 bg-brand-accent/20 rounded-full translate-y-1/3 -translate-x-1/3"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-brand-accent font-bold text-lg mb-2 uppercase tracking-wider">聯絡我們</h2>
+                    <h3 class="text-4xl font-bold mb-6">需要協助？我們隨時都在</h3>
+                    <p class="text-gray-200 mb-8 text-lg">
+                        無論是申請諮詢、服務需求討論，或是想了解更多細節，歡迎透過以下方式聯繫銓安心。
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-phone text-xl text-brand-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">諮詢專線</h4>
+                                <p class="text-gray-300">0800-XXX-XXX (週一至週五 08:30-17:30)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fa-brands fa-line text-2xl text-brand-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">官方 LINE</h4>
+                                <p class="text-gray-300">ID: @QuanAnXin (歡迎線上留言)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-xl text-brand-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">服務據點</h4>
+                                <p class="text-gray-300">台北市/新北市/台中市 (請依實際地點修改)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white text-gray-800 rounded-2xl p-8 shadow-2xl">
+                    <h4 class="text-2xl font-bold mb-6 text-brand-dark">線上諮詢表單</h4>
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">聯絡人姓名</label>
+                                <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none" placeholder="王小明">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">聯絡電話</label>
+                                <input type="tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none" placeholder="0912-345-678">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">諮詢項目</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none">
+                                    <option>居家照顧服務</option>
+                                    <option>喘息服務</option>
+                                    <option>代辦申請長照</option>
+                                    <option>其他問題</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">留言內容</label>
+                                <textarea rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none" placeholder="請簡述長輩狀況或需求..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-3 rounded-lg transition duration-300 shadow-md">
+                                送出諮詢
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <div>
+                <h5 class="text-white font-bold text-xl mb-4 flex items-center justify-center md:justify-start gap-2">
+                    <i class="fa-solid fa-house-medical text-brand"></i> 銓安心居家長照
+                </h5>
+                <p class="text-sm leading-relaxed">
+                    致力於提供最優質的居家照顧服務，讓長者在熟悉的環境中安享晚年。您的信任，是我們最大的動力。
+                </p>
+            </div>
+            <div>
+                <h5 class="text-white font-bold text-lg mb-4">快速連結</h5>
+                <ul class="space-y-2">
+                    <li><a href="#about" class="hover:text-brand transition">關於我們</a></li>
+                    <li><a href="#services" class="hover:text-brand transition">服務項目</a></li>
+                    <li><a href="#process" class="hover:text-brand transition">申請流程</a></li>
+                    <li><a href="#contact" class="hover:text-brand transition">人才招募</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold text-lg mb-4">服務時間</h5>
+                <p class="text-sm mb-2">週一至週五: 08:30 - 17:30</p>
+                <p class="text-sm mb-2">週六、週日: 休息 (服務照常)</p>
+                <div class="mt-4 flex justify-center md:justify-start gap-4">
+                    <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-brand transition"><i class="fa-brands fa-facebook-f text-white"></i></a>
+                    <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-brand transition"><i class="fa-brands fa-line text-white"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-12 pt-8 text-center text-xs">
+            <p>&copy; 2023 銓安心居家長期照顧服務機構. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Notification Modal (Hidden by default) -->
+    <div id="notification" class="fixed inset-0 flex items-center justify-center z-50 hidden bg-black/50 backdrop-blur-sm transition-opacity opacity-0">
+        <div class="bg-white rounded-2xl p-8 max-w-sm text-center shadow-2xl transform scale-95 transition-transform">
+            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">諮詢已送出</h3>
+            <p class="text-gray-600 mb-6">專員將於工作日內盡快與您聯繫！</p>
+            <button onclick="closeNotification()" class="bg-brand text-white px-6 py-2 rounded-full font-bold hover:bg-brand-dark transition">確定</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.add('bg-white/95');
+                navbar.classList.add('backdrop-blur-sm');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('bg-white/95');
+                navbar.classList.remove('backdrop-blur-sm');
+            }
+        });
+
+        // Form Handling
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            // Simulate API call
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            
+            submitBtn.innerText = '傳送中...';
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75');
+
+            setTimeout(() => {
+                // Show notification
+                const modal = document.getElementById('notification');
+                modal.classList.remove('hidden');
+                // Small delay to allow display:block to apply before opacity transition
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modal.querySelector('div').classList.remove('scale-95');
+                    modal.querySelector('div').classList.add('scale-100');
+                }, 10);
+                
+                // Reset form
+                e.target.reset();
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75');
+            }, 1000);
+        }
+
+        function closeNotification() {
+            const modal = document.getElementById('notification');
+            modal.classList.add('opacity-0');
+            modal.querySelector('div').classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
